@@ -34,7 +34,6 @@ export default function Home() {
       const data = await res.json();
       setSources(data.sources);
       setSelectedIds(new Set(data.sources.map((s: Omit<Source, "content">) => s.id)));
-      setClientNote(data.clientNoteContent);
     }
     load();
   }, []);
@@ -80,8 +79,10 @@ export default function Home() {
         return;
       }
       const uploaded = data.source as Source;
-      setSources((prev) => [...prev, uploaded]);
-      setSelectedIds((prev) => new Set([...prev, uploaded.id]));
+      // Populate the client note textarea with the uploaded content
+      if (uploaded.content) {
+        setClientNote(uploaded.content);
+      }
     } catch {
       setError("Failed to upload file");
     } finally {

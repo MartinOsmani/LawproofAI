@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
-import { getSourceMetadata, getClientIntakeContent } from "@/lib/sources";
+import { getSourceMetadata } from "@/lib/sources";
 
 export async function GET() {
-  const sources = getSourceMetadata();
-  const clientNoteContent = getClientIntakeContent();
+  const sources = getSourceMetadata().filter(
+    (s) => s.category !== "client-intake"
+  );
 
-  return NextResponse.json({ sources, clientNoteContent });
+  return NextResponse.json({ sources });
 }
